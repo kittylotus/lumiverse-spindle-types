@@ -12,6 +12,7 @@ export declare enum SpindleEvent {
 export declare enum CoreEventType {
     CONNECTED = "CONNECTED",
     FRONTEND_SESSION_CLOSED = "FRONTEND_SESSION_CLOSED",
+    USER_LOGGED_OUT = "USER_LOGGED_OUT",
     CHAT_CHANGED = "CHAT_CHANGED",
     CHAT_SWITCHED = "CHAT_SWITCHED",
     CHAT_FORKED = "CHAT_FORKED",
@@ -46,4 +47,16 @@ export declare enum CoreEventType {
     MESSAGE_TAG_INTERCEPTED = "MESSAGE_TAG_INTERCEPTED",
     TOOL_INVOCATION = "TOOL_INVOCATION",
     PROVIDER_CHANGED = "PROVIDER_CHANGED"
+}
+/**
+ * Frontend: delivered synchronously before this document clears its account state.
+ * Backend: delivered after an explicit sign-out deletes a session; sessionId is
+ * included there. Other sessions for this user may still be authenticated.
+ * Async handlers are not awaited by logout.
+ */
+export interface UserLoggedOutPayloadDTO {
+    userId: string;
+    reason: "logout" | "session_lost" | "account_changed";
+    /** Backend session row ID (never the authentication token). */
+    sessionId?: string;
 }

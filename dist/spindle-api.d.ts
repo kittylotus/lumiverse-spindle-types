@@ -1,4 +1,5 @@
 import type { SpindleManifest } from "./manifest.js";
+import type { UserLoggedOutPayloadDTO } from "./events.js";
 import type { LumiverseVersionInfo, SpindleHostDescriptorV1 } from "./host.js";
 import type { SpindleDesktopAPI } from "./desktop-capture.js";
 import type { SpindleFilesAPI, SpindleArchivesAPI } from "./file-transfers.js";
@@ -162,6 +163,8 @@ export interface SpindleAPI {
      * the global backend event bus.
      */
     on(event: "PERMISSION_CHANGED", handler: (payload: PermissionChangedDetail) => void): () => void;
+    /** An explicit sign-out deleted a session. Other sessions may remain active. */
+    on(event: "USER_LOGGED_OUT", handler: (payload: UserLoggedOutPayloadDTO, userId?: string) => void): () => void;
     /** Subscribe to generation-started events (requires `generation` permission). The optional `userId` identifies which user triggered the event. */
     on(event: "GENERATION_STARTED", handler: (payload: GenerationStartedPayloadDTO, userId?: string) => void): () => void;
     /** Subscribe to streamed token events (requires `generation` permission). The optional `userId` identifies which user triggered the event. */

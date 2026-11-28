@@ -70,6 +70,7 @@ export type { SpindleCapability as SpindleCapabilityType } from "./capabilities.
 export { ALL_CAPABILITIES, isValidCapability } from "./capabilities.js";
 
 export { SpindleEvent, CoreEventType } from "./events.js";
+export type { UserLoggedOutPayloadDTO } from "./events.js";
 export type {
   RuntimeStateRevisionDTO, RuntimeEventMetadataDTO, RuntimeCharacterDTO, RuntimeChatDTO,
   RuntimeMessageDTO, RuntimeStateSnapshotDTO, RuntimeStateCommandDTO,

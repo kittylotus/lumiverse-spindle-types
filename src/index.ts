@@ -258,6 +258,7 @@ export type {
    ImageGenNativeControlWorkerMessage,
    ImageGenStreamRequestDTO,
    ImageGenStreamStatusDTO,
+   ImageGenStreamTraceDTO,
    ImageGenStreamPreviewDTO,
    ImageGenStreamDoneDTO,
    ImageGenStreamEventDTO,

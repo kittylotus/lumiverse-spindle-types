@@ -369,6 +369,8 @@ export type {
   SpindleUploadFile,
   SpindleMessageTagIntercept,
   SpindleMessageTagInterceptorOptions,
+  SpindleMessageTagDisplaySlot,
+  SpindleMessageTagDisplaySlotPayload,
   SpindleMessageWidgetOptions,
   PermissionRequestOptions,
   SpindleFrontendContext,

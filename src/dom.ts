@@ -1,4 +1,5 @@
 import type { SpindleSTTAPI } from "./speech-to-text.js";
+import type { UserLoggedOutPayloadDTO } from "./events.js";
 import type { SpindleTTSAPI } from "./text-to-speech.js";
 import type { SpindleSystemAudioAPI } from "./system-audio.js";
 import type { SpindleClientAPI } from "./client.js";
@@ -1361,6 +1362,8 @@ export interface SpindleFrontendContext {
   readonly theme: SpindleThemeAuthoringAPI;
   dom: SpindleDOMHelper;
   events: {
+    /** Local account cleanup notification, before state reset; async handlers are not awaited. */
+    on(event: "USER_LOGGED_OUT", handler: (payload: UserLoggedOutPayloadDTO) => void): () => void;
     on(event: string, handler: (payload: unknown, metadata?: import("./runtime-state.js").RuntimeEventMetadataDTO) => void): () => void;
     emit(event: string, payload: unknown): void;
   };

@@ -1006,7 +1006,13 @@ export interface ImageGenStreamTraceDTO {
     providerElapsedMs?: number;
     details?: Record<string, string | number | boolean>;
 }
-/** Events yielded by {@link SpindleAPI.imageGen.generateStream}. */
+/**
+ * Events yielded by {@link SpindleAPI.imageGen.generateStream}.
+ *
+ * Upgrade note: the trace variant widens this union even when includeTrace is
+ * omitted. Exhaustive consumers must handle "trace"; check type === "done"
+ * before accessing result. Hosts only emit traces when includeTrace is true.
+ */
 export type ImageGenStreamEventDTO = ImageGenStreamStatusDTO | ImageGenStreamPreviewDTO | ImageGenStreamTraceDTO | ImageGenStreamDoneDTO;
 export type ImageSpecificityDTO = "full" | "sm" | "lg";
 export type ImageVideoCodecDTO = "h264" | "hevc";
